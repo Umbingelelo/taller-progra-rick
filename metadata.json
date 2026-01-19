@@ -1,0 +1,5 @@
+{
+  "name": "Rick and Morty Explorer",
+  "description": "A modern, responsive single-page application to explore the Rick and Morty multiverse. Features character search, filtering, detailed views, and efficient data fetching.",
+  "requestFramePermissions": []
+}
