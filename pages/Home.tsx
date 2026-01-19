@@ -7,7 +7,7 @@ import Pagination from '../components/Pagination';
 import Loader from '../components/Loader';
 import Filters from '../components/Filters';
 
-// Debounce hook implementation within component file for simplicity in this structure
+// Debounce hook implementation
 function useDebounce<T>(value: T, delay: number): T {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
   useEffect(() => {
@@ -26,17 +26,16 @@ const Home: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Filter States (Initialize from URL if possible)
+  // Filter States
   const initialPage = parseInt(searchParams.get('page') || '1', 10);
   const [page, setPage] = useState(initialPage);
   const [name, setName] = useState(searchParams.get('name') || '');
   const [status, setStatus] = useState(searchParams.get('status') || '');
   const [gender, setGender] = useState(searchParams.get('gender') || '');
 
-  // Debounced search term to prevent excessive API calls
   const debouncedName = useDebounce(name, 500);
 
-  // Sync state with URL params
+  // Sync state with URL
   useEffect(() => {
     const params: any = {};
     if (page > 1) params.page = page.toString();
@@ -63,9 +62,9 @@ const Home: React.FC = () => {
       setCharacters([]);
       setInfo(null);
       if (err.message === 'NOT_FOUND') {
-        setError('No characters found matching your filters.');
+        setError('No characters found in this dimension.');
       } else {
-        setError('Something went wrong traversing the multiverse.');
+        setError('Portal gun malfunction. Try again.');
       }
     } finally {
       setLoading(false);
@@ -83,7 +82,7 @@ const Home: React.FC = () => {
   
   const handleSearchChange = (val: string) => {
     setName(val);
-    setPage(1); // Reset to page 1 on filter change
+    setPage(1);
   };
   
   const handleStatusChange = (val: string) => {
@@ -104,13 +103,16 @@ const Home: React.FC = () => {
   };
 
   return (
-    <div className="w-full">
-      <div className="text-center mb-10">
-        <h1 className="text-4xl md:text-6xl font-black text-white mb-4 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-          The <span className="text-rm-green">Multiverse</span>
+    <div className="w-full relative">
+      {/* Decorative background elements for Hero */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-rm-green/10 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+
+      <div className="text-center py-12 md:py-20">
+        <h1 className="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-rm-green via-white to-cyan-400 mb-6 drop-shadow-[0_0_25px_rgba(151,206,76,0.5)] animate-float">
+          The Multiverse
         </h1>
-        <p className="text-gray-400 max-w-lg mx-auto">
-          Explore characters from across the dimensions. Use the filters below to find your specific Morty.
+        <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+          Access the Citidel's database. Find details on every <span className="text-rm-green font-bold">Rick</span>, <span className="text-yellow-400 font-bold">Morty</span>, and alien species across the infinite dimensions.
         </p>
       </div>
 
@@ -127,30 +129,32 @@ const Home: React.FC = () => {
       {loading ? (
         <Loader />
       ) : error ? (
-        <div className="text-center py-20 bg-gray-800/50 rounded-2xl border border-gray-700 border-dashed">
-          <div className="text-6xl mb-4">🤷‍♂️</div>
-          <h2 className="text-2xl font-bold text-gray-300 mb-2">Wubba Lubba Dub Dub!</h2>
-          <p className="text-gray-500">{error}</p>
+        <div className="flex flex-col items-center justify-center py-24 bg-gray-800/30 backdrop-blur-sm rounded-3xl border border-dashed border-gray-700">
+          <div className="text-7xl mb-6 opacity-80">🧪</div>
+          <h2 className="text-3xl font-bold text-white mb-2">Wubba Lubba Dub Dub!</h2>
+          <p className="text-gray-400 text-lg mb-6">{error}</p>
           <button 
             onClick={clearFilters}
-            className="mt-6 px-6 py-2 bg-rm-green text-black font-bold rounded-lg hover:bg-green-400 transition-colors"
+            className="px-8 py-3 bg-rm-green hover:bg-rm-green-dark text-black font-bold rounded-xl shadow-[0_0_15px_rgba(151,206,76,0.4)] hover:shadow-[0_0_25px_rgba(151,206,76,0.6)] transition-all transform hover:-translate-y-1"
           >
-            Reset Filters
+            Clear Search
           </button>
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
             {characters.map((char) => (
               <CharacterCard key={char.id} character={char} />
             ))}
           </div>
 
-          <Pagination 
-            currentPage={page}
-            totalPages={info?.pages || 0}
-            onPageChange={handlePageChange}
-          />
+          <div className="mt-12">
+            <Pagination 
+              currentPage={page}
+              totalPages={info?.pages || 0}
+              onPageChange={handlePageChange}
+            />
+          </div>
         </>
       )}
     </div>

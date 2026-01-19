@@ -11,34 +11,37 @@ const CharacterCard: React.FC<CharacterCardProps> = ({ character }) => {
   return (
     <Link 
       to={`/character/${character.id}`}
-      className="block group bg-rm-gray rounded-xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-rm-green/20 transition-all duration-300 hover:-translate-y-1 h-full flex flex-col"
+      className="group relative flex flex-col h-full bg-gray-800/40 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/5 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_20px_rgba(151,206,76,0.3)] hover:border-rm-green/50 hover:bg-gray-800/80"
     >
-      <div className="relative overflow-hidden aspect-square">
+      <div className="relative aspect-square overflow-hidden">
         <img 
           src={character.image} 
           alt={character.name} 
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1"
           loading="lazy"
         />
-        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        {/* Gradient overlay on hover */}
+        <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+        
+        {/* Floating Status Badge */}
+        <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 shadow-lg">
+           <StatusBadge status={character.status} />
+        </div>
       </div>
       
-      <div className="p-4 flex flex-col flex-grow">
-        <h2 className="text-xl font-bold text-white truncate group-hover:text-rm-green transition-colors mb-1">
+      <div className="p-5 flex flex-col flex-grow relative z-10">
+        <h2 className="text-xl font-black text-white truncate group-hover:text-rm-green transition-colors mb-4 drop-shadow-md">
           {character.name}
         </h2>
         
-        <StatusBadge status={character.status} />
-        
-        <div className="mt-4 space-y-2 text-sm text-gray-300">
-          <div>
-            <span className="text-gray-400 text-xs uppercase tracking-wider block">Last known location:</span>
-            <span className="hover:text-white transition-colors block truncate">{character.location.name}</span>
+        <div className="mt-auto space-y-3">
+          <div className="group/item">
+            <span className="text-gray-500 text-[10px] uppercase tracking-widest font-semibold block mb-0.5">Last Location</span>
+            <span className="text-sm text-gray-300 hover:text-white transition-colors block truncate">{character.location.name}</span>
           </div>
-          <div>
-            <span className="text-gray-400 text-xs uppercase tracking-wider block">First seen in:</span>
-             {/* Origin can be 'unknown' url, handled simply here */}
-            <span className="hover:text-white transition-colors block truncate">{character.origin.name}</span>
+          <div className="group/item">
+            <span className="text-gray-500 text-[10px] uppercase tracking-widest font-semibold block mb-0.5">Origin</span>
+            <span className="text-sm text-gray-300 hover:text-white transition-colors block truncate">{character.origin.name}</span>
           </div>
         </div>
       </div>

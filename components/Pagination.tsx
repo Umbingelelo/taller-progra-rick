@@ -9,36 +9,27 @@ interface PaginationProps {
 const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, onPageChange }) => {
   if (totalPages <= 1) return null;
 
-  // Calculate visible page numbers (simple window)
   const getPageNumbers = () => {
     const delta = 1;
     const range = [];
     for (let i = Math.max(2, currentPage - delta); i <= Math.min(totalPages - 1, currentPage + delta); i++) {
       range.push(i);
     }
-
-    if (currentPage - delta > 2) {
-      range.unshift("...");
-    }
-    if (currentPage + delta < totalPages - 1) {
-      range.push("...");
-    }
-
+    if (currentPage - delta > 2) range.unshift("...");
+    if (currentPage + delta < totalPages - 1) range.push("...");
     range.unshift(1);
-    if (totalPages !== 1) {
-      range.push(totalPages);
-    }
+    if (totalPages !== 1) range.push(totalPages);
     return range;
   };
 
   const pages = getPageNumbers();
 
   return (
-    <div className="flex justify-center items-center gap-2 py-8 flex-wrap">
+    <div className="flex justify-center items-center gap-2 flex-wrap bg-gray-900/40 backdrop-blur-sm p-4 rounded-2xl border border-white/5 inline-flex w-full sm:w-auto mx-auto shadow-xl">
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed text-sm transition-colors"
+        className="px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/10 text-white"
       >
         Prev
       </button>
@@ -50,10 +41,10 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, onPage
           ) : (
             <button
               onClick={() => onPageChange(page as number)}
-              className={`min-w-[40px] h-10 rounded-lg text-sm font-medium transition-colors ${
+              className={`w-10 h-10 rounded-lg text-sm font-bold transition-all duration-300 ${
                 currentPage === page
-                  ? 'bg-rm-green text-black font-bold shadow-lg shadow-rm-green/20'
-                  : 'bg-gray-800 border border-gray-700 hover:bg-gray-700 text-gray-300'
+                  ? 'bg-rm-green text-black shadow-[0_0_15px_rgba(151,206,76,0.4)] transform scale-110'
+                  : 'text-gray-400 hover:bg-white/10 hover:text-white'
               }`}
             >
               {page}
@@ -65,7 +56,7 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, onPage
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed text-sm transition-colors"
+        className="px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/10 text-white"
       >
         Next
       </button>
